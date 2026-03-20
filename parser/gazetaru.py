@@ -16,11 +16,7 @@ def gazetaru():
                         ('item_url' in recommendations and recommendations['item_url'])):
                     article[(recommendations['item_title'])] = recommendations['item_url']
         if article:
-            print("Найденные заголовки статей и их ссылки:")
-            for title, urls in article.items():
-                print(f"{title}: {urls}")
-        else:
-            print("Заголовки статей не найдены в полученных данных.")
+            return article
 
     except requests.exceptions.RequestException as e:
         print(f"Ошибка при выполнении HTTP-запроса: {e}")

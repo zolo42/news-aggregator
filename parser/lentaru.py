@@ -16,9 +16,7 @@ def lenta():
                         ('headline' in topic and topic['headline'] and 'info' in topic['headline'] and topic['headline']['info'] and'id' in topic['headline']['info'])):
                     article[(topic['headline']['info']['title'])] = url_lenta + topic['headline']['info']['id']
         if article:
-            print("Найденные заголовки статей и их ссылки:")
-            for title, urls in article.items():
-                print(f"{title}: {urls}")
+            return article
         else:
             print("Заголовки статей не найдены в полученных данных.")
 
