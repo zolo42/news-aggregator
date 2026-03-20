@@ -21,6 +21,7 @@ def get_titles(data):
 
 
 def gamesport():
+    global article
     url = "https://gamespot.by/news/index.php?load_more=1&offset=0"
     url_gamesport = "https://gamespot.by/"
     try:
@@ -29,16 +30,17 @@ def gamesport():
         data = response.json()
         titles = get_titles(data)
         internals = get_internal(data)
+        article = {}
         if titles and internals:
-            print("Найденные заголовки статей и их ссылки:")
             for i in range(len(titles)):
-                print(f"{titles[i]}: {url_gamesport}{internals[i]}")
+                url = url_gamesport + internals[i]
+                article[titles[i]] = url
         else:
             print("Заголовки статей не найдены в полученных данных.")
-
     except requests.exceptions.RequestException as e:
         print(f"Ошибка при выполнении HTTP-запроса: {e}")
     except json.JSONDecodeError:
         print("Ошибка при декодировании JSON-ответа. Ответ сервера не является валидным JSON.")
     except Exception as e:
         print(f" Произошла непредвиденная ошибка: {e}")
+    return article

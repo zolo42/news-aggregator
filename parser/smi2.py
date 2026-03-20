@@ -15,9 +15,7 @@ def smi2ru():
                         ('url' in news and news['url'])):
                     article[(news['title'])] = news['url']
         if article:
-            print("Найденные заголовки статей и их ссылки:")
-            for title, urls in article.items():
-                print(f"{title}: {urls}")
+            return article
         else:
             print("Заголовки статей не найдены в полученных данных.")
 
