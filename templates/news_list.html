@@ -1,10 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <title>Title</title>
 </head>
 <body>
-$END$
+
 </body>
 </html>
+
+<h1>Новости</h1>
+
+{% for item in news %}
+
+<h2>
+<a href="{{ item.link }}">{{ item.title }}</a>
+</h2>
+
+<p>{{ item.text }}</p>
+
+<p>
+Источник: {{ item.source }} |
+{{ item.date }}
+</p>
+
+<hr>
+
+{% endfor %}
