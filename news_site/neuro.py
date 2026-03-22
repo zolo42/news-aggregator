@@ -26,7 +26,7 @@ def sentiment_analysis(data):
     sentiment_analysis_title = []
     i = 0
     for dicti in data:
-        for title in data:
+        for title in dicti:
             if i < 10:
                 i += 1
             else:
