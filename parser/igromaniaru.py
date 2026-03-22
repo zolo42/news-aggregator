@@ -38,7 +38,6 @@ def igromania():
         slugs = get_slug(data)
         article = {}
         if titles and slugs and ids:
-            print("Найденные заголовки статей и их ссылки:")
             for i in range(len(titles)):
                 urls = "https://www.igromania.ru/news/" + str(ids[i]) + "/" + str(slugs[i])
                 article[titles[i]] = urls
