@@ -1,30 +1,55 @@
-<div class="content">
-    <h2><i class="fas fa-database"></i> Список всех источников</h2>
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Агрегатор Новостей — Источники</title>
+    <link rel="stylesheet" href="{% static 'style/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+<div class="app">
+    <!-- Шапка -->
+    {% include 'header.html' %}
 
-    <div class="sources-grid">
-        <div class="source-card">
-            <i class="fas fa-newspaper"></i> РИА НОВОСТИ СПОРТ
-        </div>
-        <div class="source-card">
-            <i class="fas fa-newspaper"></i> LENTA.RU
-        </div>
-        <div class="source-card">
-            <i class="fas fa-newspaper"></i> ТАСС Спорт
-        </div>
-        <div class="source-card">
-            <i class="fas fa-newspaper"></i> Чемпионат.com
-        </div>
-        <div class="source-card">
-            <i class="fas fa-newspaper"></i> Спорт-Экспресс
-        </div>
-        <div class="source-card">
-            <i class="fas fa-newspaper"></i> Sports.ru
-        </div>
-        <div class="source-card">
-            <i class="fas fa-newspaper"></i> Интерфакс
-        </div>
-        <div class="source-card">
-            <i class="fas fa-newspaper"></i> Ведомости
+    <!-- Основной контент -->
+    <div class="content">
+        <h2><i class="fas fa-database"></i> Список всех источников</h2>
+
+        <div class="sources-grid">
+            <div class="source-card">
+                <i class="fas fa-newspaper"></i> РИА НОВОСТИ СПОРТ
+            </div>
+            <div class="source-card">
+                <i class="fas fa-newspaper"></i> LENTA.RU
+            </div>
+            <div class="source-card">
+                <i class="fas fa-newspaper"></i> ТАСС Спорт
+            </div>
+            <div class="source-card">
+                <i class="fas fa-newspaper"></i> Чемпионат.com
+            </div>
+            <div class="source-card">
+                <i class="fas fa-newspaper"></i> Спорт-Экспресс
+            </div>
+            <div class="source-card">
+                <i class="fas fa-newspaper"></i> Sports.ru
+            </div>
+            <div class="source-card">
+                <i class="fas fa-newspaper"></i> Интерфакс
+            </div>
+            <div class="source-card">
+                <i class="fas fa-newspaper"></i> Ведомости
+            </div>
         </div>
     </div>
+
+    <!-- Подвал -->
+    {% include 'footer.html' %}
 </div>
+
+<!-- Подключаем общий JavaScript -->
+<script src="{% static 'script/main.js' %}"></script>
+</body>
+</html>

@@ -1,47 +1,63 @@
-<div class="content">
-    <h2><i class="fas fa-star"></i> Мои новости</h2>
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Агрегатор Новостей — Мои новости</title>
+    <link rel="stylesheet" href="{% static 'style/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+<div class="app">
+    <!-- Шапка -->
+    {% include 'header.html' %}
 
-    <!-- Если есть новости -->
-    <div class="news-feed">
-        <div class="news-card">
-            <div class="news-info">
-                <span class="news-title">Сенсация в мире спорта: новый рекорд в марафоне</span>
-                <div class="news-meta">
-                    <span class="news-time">12.04.2025 15:30</span>
-                    <span class="news-topic">Спорт</span>
-                    <span class="news-tone">👍</span>
-                </div>
-                <p class="news-desc">Невероятное достижение – бегун из России установил мировой рекорд...</p>
-            </div>
-            <div class="news-actions">
-                <a href="#" class="edit-btn"><i class="fas fa-edit"></i></a>
-                <a href="#" class="delete-btn"><i class="fas fa-trash-alt"></i></a>
-            </div>
-        </div>
+    <!-- Основной контент -->
+    <div class="content">
+        <h2><i class="fas fa-star"></i> Мои новости</h2>
 
-        <div class="news-card">
-            <div class="news-info">
-                <span class="news-title">Новые технологии в агрегаторе новостей</span>
-                <div class="news-meta">
-                    <span class="news-time">10.04.2025 09:15</span>
-                    <span class="news-topic">Технологии</span>
-                    <span class="news-tone">😐</span>
-                </div>
-                <p class="news-desc">Разработчики представили умные фильтры на основе ИИ...</p>
+        {% if news_list %}
+            <div class="news-feed">
+                {% for news in news_list %}
+                    <div class="news-card">
+                        <div class="news-info">
+                            <span class="news-title">{{ news.title }}</span>
+                            <div class="news-meta">
+                                <span class="news-time">{{ news.publication_date|date:"d.m.Y H:i" }}</span>
+                                <span class="news-topic">{{ news.get_topic_display }}</span>
+                                <span class="news-tone">
+                                    {% if news.tone == 'positive' %}👍
+                                    {% elif news.tone == 'negative' %}👎
+                                    {% else %}😐
+                                    {% endif %}
+                                </span>
+                            </div>
+                            {% if news.description %}
+                                <p class="news-desc">{{ news.description|truncatewords:20 }}</p>
+                            {% endif %}
+                        </div>
+                        <div class="news-actions">
+                            <a href="{% url 'edit_news' news.id %}" class="edit-btn"><i class="fas fa-edit"></i></a>
+                            <a href="{% url 'delete_news' news.id %}" class="delete-btn" onclick="return confirm('Удалить новость?');"><i class="fas fa-trash-alt"></i></a>
+                        </div>
+                    </div>
+                {% endfor %}
             </div>
-            <div class="news-actions">
-                <a href="#" class="edit-btn"><i class="fas fa-edit"></i></a>
-                <a href="#" class="delete-btn"><i class="fas fa-trash-alt"></i></a>
+        {% else %}
+            <div class="empty-state">
+                <i class="fas fa-bookmark"></i>
+                <p>Вы ещё не добавили ни одной новости.</p>
+                <p><a href="{% url 'new' %}">➕ Добавить первую новость</a></p>
             </div>
-        </div>
+        {% endif %}
     </div>
 
-    <!-- Если новостей нет – показать пустое состояние (закомментировано, раскомментировать при необходимости) -->
-    <!--
-    <div class="empty-state">
-        <i class="fas fa-bookmark"></i>
-        <p>Вы ещё не добавили ни одной новости.</p>
-        <p><a href="#">➕ Добавить первую новость</a></p>
-    </div>
-    -->
+    <!-- Подвал -->
+    {% include 'footer.html' %}
 </div>
+
+<!-- Подключаем общий JavaScript -->
+<script src="{% static 'script/main.js' %}"></script>
+</body>
+</html>

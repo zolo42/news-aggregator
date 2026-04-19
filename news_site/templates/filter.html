@@ -1,94 +1,119 @@
-<div class="content">
-    <h2><i class="fas fa-sliders-h"></i> Расширенные фильтры</h2>
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Агрегатор Новостей — Фильтры</title>
+    <link rel="stylesheet" href="{% static 'style/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+<div class="app">
+    <!-- Шапка -->
+    {% include 'header.html' %}
 
-    <div class="filters-page-grid">
-        <!-- Оригинал / слухи -->
-        <div class="filter-group">
-            <label>Оригинал</label>
-            <select>
-                <option>Все</option>
-                <option>Только оригинал</option>
-                <option>Только слухи</option>
-            </select>
-        </div>
+    <!-- Основной контент -->
+    <div class="content">
+        <h2><i class="fas fa-sliders-h"></i> Расширенные фильтры</h2>
 
-        <!-- Дата публикации -->
-        <div class="filter-group">
-            <label>Дата публикации</label>
-            <input type="date">
-        </div>
+        <div class="filters-page-grid">
+            <!-- Оригинал / слухи -->
+            <div class="filter-group">
+                <label>Оригинал</label>
+                <select>
+                    <option>Все</option>
+                    <option>Только оригинал</option>
+                    <option>Только слухи</option>
+                </select>
+            </div>
 
-        <!-- Тематика -->
-        <div class="filter-group">
-            <label>Тематика</label>
-            <select>
-                <option>Все</option>
-                <option>Спорт</option>
-                <option>Политика</option>
-                <option>Технологии</option>
-            </select>
-        </div>
+            <!-- Дата публикации -->
+            <div class="filter-group">
+                <label>Дата публикации</label>
+                <input type="date">
+            </div>
 
-        <!-- Тональность (иконки) -->
-        <div class="filter-group">
-            <label>Тональность</label>
-            <div class="tonality-buttons">
-                <i class="fas fa-thumbs-up"></i>
-                <i class="fas fa-meh"></i>
-                <i class="fas fa-thumbs-down"></i>
+            <!-- Тематика -->
+            <div class="filter-group">
+                <label>Тематика</label>
+                <select>
+                    <option>Все</option>
+                    <option>Спорт</option>
+                    <option>Политика</option>
+                    <option>Технологии</option>
+                </select>
+            </div>
+
+            <!-- Тональность (иконки) -->
+            <div class="filter-group">
+                <label>Тональность</label>
+                <div class="tonality-buttons">
+                    <i class="fas fa-thumbs-up"></i>
+                    <i class="fas fa-meh"></i>
+                    <i class="fas fa-thumbs-down"></i>
+                </div>
+            </div>
+
+            <!-- ИИ / не ИИ -->
+            <div class="filter-group">
+                <label>ИИ / не ИИ</label>
+                <div class="checkbox-stack">
+                    <label><input type="checkbox"> ИИ</label>
+                    <label><input type="checkbox"> не ИИ</label>
+                </div>
+            </div>
+
+            <!-- Изображения / видео -->
+            <div class="filter-group">
+                <label>Изображения / видео</label>
+                <div class="checkbox-stack">
+                    <label><input type="checkbox"> С изображениями</label>
+                    <label><input type="checkbox"> С видео</label>
+                </div>
+            </div>
+
+            <!-- Сортировка -->
+            <div class="filter-group">
+                <label>Сортировка</label>
+                <select>
+                    <option>Сначала новые</option>
+                    <option>Сначала популярные</option>
+                </select>
+            </div>
+
+            <!-- Время прочитывания -->
+            <div class="filter-group">
+                <label>Время прочитывания</label>
+                <select>
+                    <option>Любое</option>
+                    <option>до 1 мин</option>
+                    <option>1–3 мин</option>
+                    <option>более 3 мин</option>
+                </select>
+            </div>
+
+            <!-- Дополнительно: официальные СМИ / слухи -->
+            <div class="filter-group">
+                <label>Официальные СМИ / слухи</label>
+                <div class="checkbox-stack">
+                    <label><input type="checkbox"> Только офиц. СМИ</label>
+                    <label><input type="checkbox"> Исключить слухи</label>
+                </div>
             </div>
         </div>
 
-        <!-- ИИ / не ИИ -->
-        <div class="filter-group">
-            <label>ИИ / не ИИ</label>
-            <div class="checkbox-stack">
-                <label><input type="checkbox"> ИИ</label>
-                <label><input type="checkbox"> не ИИ</label>
-            </div>
-        </div>
-
-        <!-- Изображения / видео -->
-        <div class="filter-group">
-            <label>Изображения / видео</label>
-            <div class="checkbox-stack">
-                <label><input type="checkbox"> С изображениями</label>
-                <label><input type="checkbox"> С видео</label>
-            </div>
-        </div>
-
-        <!-- Сортировка -->
-        <div class="filter-group">
-            <label>Сортировка</label>
-            <select>
-                <option>Сначала новые</option>
-                <option>Сначала популярные</option>
-            </select>
-        </div>
-
-        <!-- Время прочитывания -->
-        <div class="filter-group">
-            <label>Время прочитывания</label>
-            <select>
-                <option>Любое</option>
-                <option>до 1 мин</option>
-                <option>1–3 мин</option>
-                <option>более 3 мин</option>
-            </select>
-        </div>
-
-        <!-- Доп. опции (по желанию) -->
-        <div class="filter-group">
-            <label>Официальные СМИ / слухи</label>
-            <div class="checkbox-stack">
-                <label><input type="checkbox"> Только офиц. СМИ</label>
-                <label><input type="checkbox"> Исключить слухи</label>
-            </div>
+        <!-- Кнопка применения фильтров (опционально) -->
+        <div style="margin-top: 30px; text-align: right;">
+            <button class="btn-submit" style="background: #dc2626; border: none; padding: 12px 30px; border-radius: 40px; color: white; font-weight: bold; cursor: pointer;">Применить фильтры</button>
         </div>
     </div>
 
-    <!-- Кнопка применить фильтры (опционально) -->
-    <div style="margin-top: 30px; text-align: right;">
-        <button class="btn-primary" style="background: #dc2626; border: none; padding: 12px 30px; border-radius: 40px; color: white; font-weight: bold; cursor: pointer;">Применить фильтры</button>
-    </div>
+    <!-- Подвал -->
+    {% include 'footer.html' %}
 </div>
+
+<!-- Подключаем общий JavaScript -->
+<script src="{% static 'script/main.js' %}"></script>
+</body>
+</html>

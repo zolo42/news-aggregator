@@ -1,0 +1,18 @@
+<!-- header.html -->
+<div class="header">
+    <div class="logo">
+        <h1>Агрегатор Новостей</h1>
+        <p>быстро · честно · удобно</p>
+    </div>
+    <button class="auth-btn" id="openLoginBtn"><i class="fas fa-user-circle"></i> Войти</button>
+</div>
+
+<nav>
+    <ul>
+        <li><a href="{% url 'main' %}" class="nav-link active">Главная</a></li>
+        <li><a href="{% url 'new' %}" class="nav-link">Добавить новость</a></li>
+        <li><a href="{% url 'sources' %}" class="nav-link">Источники</a></li>
+        <li><a href="{% url 'filter' %}" class="nav-link">Фильтры</a></li>
+        <li><a href="{% url 'my_news' %}" class="nav-link">Мои новости</a></li>
+    </ul>
+</nav>
