@@ -1,0 +1,80 @@
+<div class="content">
+    <h2><i class="fas fa-plus-circle"></i> Создайте свою новость</h2>
+
+    <form id="addNewsForm">
+        <div class="form-grid">
+            <!-- Заголовок новости (полная ширина) -->
+            <div class="form-field full-width">
+                <label for="newsTitle">Заголовок новости *</label>
+                <input type="text" id="newsTitle" name="title" placeholder="Введите заголовок" required>
+            </div>
+
+            <!-- Ссылка на оригинал -->
+            <div class="form-field">
+                <label for="newsLink">Ссылка на оригинал (если есть)</label>
+                <input type="url" id="newsLink" name="original_link" placeholder="https://...">
+            </div>
+
+            <!-- Дата публикации -->
+            <div class="form-field">
+                <label for="newsDate">Дата публикации</label>
+                <input type="date" id="newsDate" name="publication_date">
+            </div>
+
+            <!-- Тематика -->
+            <div class="form-field">
+                <label for="newsTopic">Тематика</label>
+                <select id="newsTopic" name="topic">
+                    <option value="sport">Спорт</option>
+                    <option value="politics">Политика</option>
+                    <option value="tech">Технологии</option>
+                </select>
+            </div>
+
+            <!-- Тональность -->
+            <div class="form-field">
+                <label for="newsTone">Тональность</label>
+                <select id="newsTone" name="tone">
+                    <option value="positive">Положительная</option>
+                    <option value="neutral">Нейтральная</option>
+                    <option value="negative">Отрицательная</option>
+                </select>
+            </div>
+
+            <!-- ИИ / не ИИ -->
+            <div class="form-field">
+                <label for="newsAi">ИИ / не ИИ</label>
+                <select id="newsAi" name="is_ai">
+                    <option value="false">не ИИ</option>
+                    <option value="true">ИИ</option>
+                </select>
+            </div>
+
+            <!-- Изображения / видео -->
+            <div class="form-field">
+                <label for="newsMedia">Изображения / видео</label>
+                <select id="newsMedia" name="media_type">
+                    <option value="none">Нет</option>
+                    <option value="img">Изображения</option>
+                    <option value="video">Видео</option>
+                </select>
+            </div>
+
+            <!-- Время прочитывания -->
+            <div class="form-field">
+                <label for="newsReadTime">Время прочитывания (мин)</label>
+                <input type="text" id="newsReadTime" name="read_time" placeholder="например, 2">
+            </div>
+
+            <!-- Описание новости (полная ширина) -->
+            <div class="form-field full-width">
+                <label for="newsDesc">Описание новости</label>
+                <textarea id="newsDesc" name="description" placeholder="Краткое описание новости..."></textarea>
+            </div>
+        </div>
+
+        <div style="margin-top: 20px; text-align: right;">
+            <button type="submit" class="btn-submit">➕ Опубликовать</button>
+        </div>
+    </form>
+</div>

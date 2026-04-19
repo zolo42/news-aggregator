@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Агрегатор Новостей</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+<div class="app">
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">
+            <h1>Агрегатор Новостей</h1>
+            <p>быстро · технологично · удобно</p>
+        </div>
+        <button class="auth-btn" id="openLoginBtn"><i class="fas fa-user-circle"></i> Войти</button>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav">
+        <div class="nav-item active" data-page="home">Главная</div>
+        <div class="nav-item" data-page="add">Добавить новость</div>
+        <div class="nav-item" data-page="sources">Источники</div>
+        <div class="nav-item" data-page="filters-page">Фильтры</div>
+        <div class="nav-item" data-page="mynews">Мои новости</div>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+        <!-- Home page -->
+        <div id="home-page" class="page active-page">
+            <div class="search-row">
+                <div class="search-input-wrapper">
+                    <input type="text" class="search-input" id="globalSearchInput" placeholder="Поиск по заголовкам...">
+                </div>
+                <div class="filter-icon-btn" id="filterToggleBtn">
+                    <i class="fas fa-sliders-h"></i>
+                </div>
+                <button class="search-button" id="searchButton"><i class="fas fa-search"></i> Поиск</button>
+            </div>
+
+            <div class="filter-panel" id="filterPanel">
+                <div class="filter-group">
+                    <label>Оригинал / слухи</label>
+                    <select id="filterOriginal">
+                        <option value="all">Все</option>
+                        <option value="original">Только оригинал</option>
+                        <option value="rumor">Слухи / неориг.</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Дата публикации</label>
+                    <input type="date" id="filterDate">
+                </div>
+                <div class="filter-group">
+                    <label>Тематика</label>
+                    <select id="filterTopic">
+                        <option value="all">Все</option>
+                        <option value="sport">Спорт</option>
+                        <option value="politics">Политика</option>
+                        <option value="tech">Технологии</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Тональность</label>
+                    <div class="tonality-buttons" id="tonalityGroup">
+                        <i class="fas fa-thumbs-up" data-ton="positive"></i>
+                        <i class="fas fa-meh" data-ton="neutral"></i>
+                        <i class="fas fa-thumbs-down" data-ton="negative"></i>
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <label>ИИ / не ИИ</label>
+                    <div class="checkbox-stack">
+                        <label><input type="checkbox" class="aiCheck" value="ai"> ИИ-сгенерировано</label>
+                        <label><input type="checkbox" class="aiCheck" value="human"> не ИИ</label>
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <label>Изображения / видео</label>
+                    <div class="checkbox-stack">
+                        <label><input type="checkbox" class="mediaCheck" value="img"> С изображениями</label>
+                        <label><input type="checkbox" class="mediaCheck" value="video"> С видео</label>
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <label>Сортировка</label>
+                    <select id="sortOrder">
+                        <option value="new">Сначала новые</option>
+                        <option value="popular">Сначала популярные</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Время прочитывания</label>
+                    <select id="readTime">
+                        <option value="any">Любое</option>
+                        <option value="short">< 1 мин</option>
+                        <option value="medium">1–3 мин</option>
+                        <option value="long">> 3 мин</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="news-feed" id="newsFeed"></div>
+        </div>
+
+        <!-- Add news page -->
+        <div id="add-page" class="page">
+            <h2>📰 Создайте свою новость</h2>
+            <form id="addNewsForm">
+                <div class="form-grid">
+                    <div class="form-field full-width">
+                        <label>Заголовок новости *</label>
+                        <input type="text" id="newsTitle" placeholder="Введите заголовок">
+                    </div>
+                    <div class="form-field">
+                        <label>Ссылка на оригинал</label>
+                        <input type="url" id="newsLink" placeholder="https://...">
+                    </div>
+                    <div class="form-field">
+                        <label>Дата публикации</label>
+                        <input type="date" id="newsDate">
+                    </div>
+                    <div class="form-field">
+                        <label>Тематика</label>
+                        <select id="newsTopic">
+                            <option>Спорт</option>
+                            <option>Политика</option>
+                            <option>Технологии</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label>Тональность</label>
+                        <select id="newsTone">
+                            <option>Положительная</option>
+                            <option>Нейтральная</option>
+                            <option>Отрицательная</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label>ИИ / не ИИ</label>
+                        <select id="newsAi">
+                            <option>не ИИ</option>
+                            <option>ИИ</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label>Изображения / видео</label>
+                        <select id="newsMedia">
+                            <option>Нет</option>
+                            <option>Изображения</option>
+                            <option>Видео</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label>Время прочитывания (мин)</label>
+                        <input type="text" id="newsReadTime" placeholder="например, 2">
+                    </div>
+                    <div class="form-field full-width">
+                        <label>Описание новости</label>
+                        <textarea id="newsDesc" placeholder="Краткое описание"></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">➕ Опубликовать</button>
+            </form>
+        </div>
+
+        <!-- Sources page -->
+        <div id="sources-page" class="page">
+            <h2>📡 СПИСОК ВСЕХ ИСТОЧНИКОВ</h2>
+            <div class="sources-grid">
+                <div class="source-card">РИА НОВОСТИ СПОРТ</div>
+                <div class="source-card">LENTA.RU</div>
+                <div class="source-card">ТАСС Спорт</div>
+                <div class="source-card">Чемпионат.com</div>
+                <div class="source-card">Спорт-Экспресс</div>
+            </div>
+        </div>
+
+        <!-- Filters page -->
+        <div id="filters-page-page" class="page">
+            <h2>🎛️ Расширенные фильтры</h2>
+            <div class="filters-page-grid">
+                <div class="filter-group"><label>Оригинал</label><input type="checkbox"> только оригинал</div>
+                <div class="filter-group"><label>Слухи</label><input type="checkbox"> исключить слухи</div>
+                <div class="filter-group"><label>Дата публикации</label><input type="date"></div>
+                <div class="filter-group"><label>Тематика</label><select><option>Все</option><option>Спорт</option></select></div>
+                <div class="filter-group"><label>Тональность</label><div class="tonality-buttons"><i class="fas fa-thumbs-up"></i><i class="fas fa-meh"></i><i class="fas fa-thumbs-down"></i></div></div>
+                <div class="filter-group"><label>ИИ / не ИИ</label><div class="checkbox-stack"><label><input type="checkbox"> ИИ</label><label><input type="checkbox"> не ИИ</label></div></div>
+                <div class="filter-group"><label>Изображения / видео</label><div class="checkbox-stack"><label><input type="checkbox"> Изобр.</label><label><input type="checkbox"> Видео</label></div></div>
+                <div class="filter-group"><label>Сортировка</label><select><option>Сначала новые</option><option>Сначала популярные</option></select></div>
+                <div class="filter-group"><label>Время прочитывания</label><select><option>Любое</option><option>до 1 мин</option></select></div>
+            </div>
+        </div>
+
+        <!-- My news page -->
+        <div id="mynews-page" class="page">
+            <h2>⭐ Мои новости</h2>
+            <div class="empty-state" id="myNewsContainer">
+                <i class="fas fa-bookmark" style="font-size: 48px; opacity: 0.5;"></i>
+                <p>У вас пока нет сохранённых новостей.</p>
+                <p style="font-size: 0.85rem;">Добавьте новость на странице "Добавить новость"</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Auth Modal -->
+<div id="authModal" class="modal">
+    <div class="modal-card">
+        <h2 id="modalTitle">Создайте учётную запись</h2>
+        <input type="text" id="authLogin" placeholder="Логин">
+        <input type="password" id="authPass" placeholder="Пароль">
+        <div class="modal-buttons">
+            <button class="btn-submit" id="submitAuthBtn">Зарегистрироваться</button>
+            <button class="auth-btn" style="background:transparent; border:1px solid #cbd5e1;" id="closeModalBtn">Отмена</button>
+        </div>
+        <div class="toggle-auth-link" id="toggleAuthBtn">уже есть аккаунт? Войти</div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
