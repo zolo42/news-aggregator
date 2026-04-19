@@ -6,14 +6,14 @@ import neuro
 
 
 def get_filter_list(user_needed):
-    filter_list = Filter.object.filter(user=user_needed)
+    filter_list = Filter.objects.filter(user=user_needed)
     return filter_list
 
 
 def filtered_news(request):
-    topic_user = Filter.object.value.filter('topic', user=request.user)
-    AI_user = Filter.object.value.filter('AI', user=request.user)
-    time_for_reading_user = Filter.object.value.filter('time_for_reading', user=request.user)
+    topic_user = Filter.objects.value.filter('topic', user=request.user)
+    AI_user = Filter.objects.value.filter('AI', user=request.user)
+    time_for_reading_user = Filter.objects.value.filter('time_for_reading', user=request.user)
     filtered_news_list = Article.objects.filter(AI=AI_user, Topic=topic_user, time_for_reading=time_for_reading_user)
     context = {
         'filtered_news_list': filtered_news_list
