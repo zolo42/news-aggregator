@@ -14,12 +14,10 @@ class UnifiedEntry(models.Model):
     fake = models.BooleanField(default=False)
 
     mood = models.CharField(max_length=50, blank=True, null=True)
-    mood_source = models.CharField(max_length=255, blank=True, null=True)
     content_type = models.CharField(max_length=50, blank=True, null=True)
-    mood_time = models.TimeField(blank=True, null=True)
-    mood_date = models.DateField(blank=True, null=True)
-    is_ai = models.BooleanField(default=False)
-    mood_link = models.URLField(blank=True, null=True)
+    time = models.TimeField(blank=True, null=True)
+    date = models.DateField(blank=True, null=True)
+    link = models.URLField(blank=True, null=True)
 
     def __str__(self):
         return f"{self.source_name} - {self.news_title or self.mood or 'no title'}"
