@@ -5,27 +5,28 @@ from .models import Article, Filter, User
 import neuro
 
 
-def get_filter_list(user_needed):
-    filter_list = Filter.objects.filter(user=user_needed)
+def get_filter_list(request): #Принимает имя юзера чьи фильтры надо вывести вместе с их айди
+    filter_list_name = Filter.objects.filter(user=request.user)
+    filter_list_id = Filter.objects .filter(user=request.user)
+    filter_list = {}
+    for i in range(len(filter_list_name)):
+        filter_list[filter_list_name[i]] = filter_list_id
     return filter_list
 
 
-def filtered_news(request):
-    topic_user = Filter.objects.value.filter('topic', user=request.user)
-    AI_user = Filter.objects.value.filter('AI', user=request.user)
-    time_for_reading_user = Filter.objects.value.filter('time_for_reading', user=request.user)
+def filtered_news(id_needed): #Функция возвращающая отсортированный список новостей по фильтру с данным айди
+    topic_user = Filter.objects.value.filter('topic', id=id_needed)
+    AI_user = Filter.objects.value.filter('AI', id=id_needed)
+    time_for_reading_user = Filter.objects.value.filter('time_for_reading', id=id_needed)
     filtered_news_list = Article.objects.filter(AI=AI_user, Topic=topic_user, time_for_reading=time_for_reading_user)
-    context = {
-        'filtered_news_list': filtered_news_list
-    }
-    return render(request, context)
+    return filtered_news_list
 
 
 def news(request):
     pass
 
 
-def article_headline_list(request):
+def article_headline_list(request): #Выводит названия всех статей
     articles_headlines = Article.objects.values('headline')
     context = {
         'articles_headlines': articles_headlines
@@ -37,7 +38,7 @@ def article(request):
     pass
 
 
-def sources_list(request):
+def sources_list(request): #Выводит все источники
     articles_source = Article.objects.values('source')
     context = {
         'articles_source': articles_source
