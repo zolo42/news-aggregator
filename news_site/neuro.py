@@ -1,7 +1,6 @@
 from translate import Translator
-from transformers import pipeline, AutoModelForSeq2SeqLM
+from transformers import pipeline, AutoModelForSeq2SeqLM, AutoModelForCausalLM, AutoTokenizer
 from parser import get_all
-from transformers import AutoModelForCausalLM, AutoTokenizer
 
 
 # def translate_to_en(text):
@@ -24,14 +23,9 @@ def sentiment_analysis(data):
                               HF_HUB_DISABLE_SYMLINKS_WARNING="False",
                               HF_TOKEN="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")
     sentiment_analysis_title = []
-    i = 0
     for dicti in data:
         for title in dicti:
-            if i < 10:
-                i += 1
-            else:
-                break
             sentiment_analysis_title.append(translate_ru_to_en(title))
     sentiment_analysis_result = specific_model(sentiment_analysis_title)
+    print(sentiment_analysis_title)
     return sentiment_analysis_result
-
